@@ -10,6 +10,17 @@ This repository contains the W4A16 and W4A4 calibration and COCO validation exam
 
 The fused W4A4 deployment uses calibrated weights, folded smoothing, original FP16 rounding, W4A16 downsampling exceptions and FP16 endpoints. Detection heads and NMS remain eager in all three rows.
 
+## Detection accuracy on COCO val2017
+
+These results use the same quantized checkpoints as the efficiency benchmarks [below](#inference-efficiency-on-rtx-4090-d) (calibration seed 1005). AP is averaged over IoU thresholds from 0.50 to 0.95 in steps of 0.05. AP50 and AP75 use IoU thresholds of 0.50 and 0.75, respectively. All scores are on a 0-100 scale.
+
+| Detector | Precision | AP | AP50 | AP75 |
+| --- | --- | ---: | ---: | ---: |
+| Faster R-CNN (ResNet-50) | W4A16 | 36.52 | 56.95 | 39.28 |
+| Faster R-CNN (ResNet-50) | W4A4 | 35.18 | 55.49 | 38.04 |
+| RetinaNet (RegNet-3.2GF) | W4A16 | 38.27 | 57.20 | 40.85 |
+| RetinaNet (RegNet-3.2GF) | W4A4 | 35.86 | 53.85 | 38.59 |
+
 ## Inference efficiency on RTX 4090 D
 
 Both detectors were evaluated on COCO val2017 at batch size 1. Speedup is the FP16 eager mean latency divided by the deployment's mean latency. The W4A4 measurements include CUDA Graph replay for the backbone and FPN. Model and peak savings are relative to the same detector's FP16 model storage and peak allocated GPU memory, respectively.
