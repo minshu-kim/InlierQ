@@ -47,8 +47,8 @@ The build fetches the NVIDIA CUTLASS v3.2.1 headers if needed. To use an existin
 Run the two original recipes from the repository root. Both default to Faster R-CNN, GPU 0, 64 COCO training images and seed 1005. Pass `retinanet` as the first argument for RetinaNet with RegNet-3.2GF. Use `COCO_ROOT` for a different COCO location and `OUTPUT_DIR` for a fresh result directory.
 
 ```bash
-GPU=0 bash scripts/run_detector2d_w4a16.sh faster_rcnn
-GPU=0 bash scripts/run_detector2d_w4a4.sh faster_rcnn
+GPU=0 bash scripts/calib_det2d_w4a16.sh faster_rcnn
+GPU=0 bash scripts/calib_det2d_w4a4.sh faster_rcnn
 ```
 
 - **W4A16** uses per-group affine W4 with group size 64 and FP16 activations. The top 5% inlier sites supply AWQ statistics and reconstruction errors for 20 scale candidates and 10 clipping candidates. Calibration writes `quantized.pt`; full reference-backend COCO validation writes `w4a16_metrics.json`.
