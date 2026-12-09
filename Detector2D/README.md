@@ -16,10 +16,12 @@ These results use the same quantized checkpoints as the efficiency benchmarks [b
 
 | Detector | Precision | AP | AP50 | AP75 |
 | --- | --- | ---: | ---: | ---: |
-| Faster R-CNN (ResNet-50) | W4A16 | 36.52 | 56.95 | 39.28 |
-| Faster R-CNN (ResNet-50) | W4A4 | 35.18 | 55.49 | 38.04 |
-| RetinaNet (RegNet-3.2GF) | W4A16 | 38.27 | 57.20 | 40.85 |
-| RetinaNet (RegNet-3.2GF) | W4A4 | 35.86 | 53.85 | 38.59 |
+| Faster R-CNN (ResNet-50) | FP32 | 37.9 | 58.1 | 41.2 |
+| Faster R-CNN (ResNet-50) | W4A16 | 36.5 | 57.0 | 39.3 |
+| Faster R-CNN (ResNet-50) | W4A4 | 35.2 | 55.5 | 38.0 |
+| RetinaNet (RegNet-3.2GF) | FP32 | 39.0 | 58.4 | 41.9 |
+| RetinaNet (RegNet-3.2GF) | W4A16 | 38.3 | 57.2 | 40.9 |
+| RetinaNet (RegNet-3.2GF) | W4A4 | 35.9 | 53.9 | 38.6 |
 
 ## Inference efficiency on RTX 4090 D
 
@@ -29,17 +31,17 @@ Both detectors were evaluated on COCO val2017 at batch size 1. Speedup is the FP
 
 | Deployment | Model MiB | Model saving | Peak MiB | Peak saving | Mean ms | P95 ms | Speedup |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| fp16 | 159.17 | 0.0% | 426.50 | 0.0% | 49.17 | 214.99 | 1.000x |
-| w4a16 | 82.56 | 48.1% | 366.89 | 14.0% | 60.12 | 224.93 | 0.818x |
-| w4a4 | 88.82 | 44.2% | 384.74 | 9.8% | 28.76 | 84.15 | 1.710x |
+| fp16 | 159.2 | 0.0% | 426.5 | 0.0% | 49.2 | 215.0 | 1.00x |
+| w4a16 | 82.6 | 48.1% | 366.9 | 14.0% | 60.1 | 224.9 | 0.82x |
+| w4a4 | 88.8 | 44.2% | 384.7 | 9.8% | 28.8 | 84.2 | 1.71x |
 
 ### **RetinaNet with RegNet-3.2GF**
 
 | Deployment | Model MiB | Model saving | Peak MiB | Peak saving | Mean ms | P95 ms | Speedup |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| fp16 | 98.50 | 0.0% | 336.65 | 0.0% | 52.80 | 219.70 | 1.000x |
-| w4a16 | 43.50 | 55.8% | 281.68 | 16.3% | 63.67 | 226.24 | 0.829x |
-| w4a4 | 45.73 | 53.6% | 306.74 | 8.9% | 30.66 | 98.08 | 1.722x |
+| fp16 | 98.5 | 0.0% | 336.7 | 0.0% | 52.8 | 219.7 | 1.00x |
+| w4a16 | 43.5 | 55.8% | 281.7 | 16.3% | 63.7 | 226.2 | 0.83x |
+| w4a4 | 45.7 | 53.6% | 306.7 | 8.9% | 30.7 | 98.1 | 1.72x |
 
 ## Setup
 
