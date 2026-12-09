@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.ptx
+*.cubin
+*.so
+*.pt
+*.pth
+.build/
+.build.*/
+.pytest_cache/
+.ruff_cache/
+data/
+results/
+model_cache/
+deps/
+*.zip

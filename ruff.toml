@@ -1,0 +1,7 @@
+line-length = 100
+target-version = "py310"
+
+# These entry points also support direct invocation from existing server scripts.
+[lint.per-file-ignores]
+"Detector2D/w4a16/run.py" = ["E402"]
+"Detector2D/w4a4/run.py" = ["E402"]
