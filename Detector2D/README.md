@@ -2,13 +2,13 @@
 
 This repository contains the W4A16 and W4A4 calibration and COCO validation examples for Faster R-CNN with ResNet-50 and RetinaNet with RegNet-3.2GF. We benchmarked all three deployments on an NVIDIA GeForce RTX 4090 D.
 
-| Deployment | Weights and compute | CUDA Graph scope |
-| --- | --- | --- |
-| FP16 | Original detector with MMCV FP16 inference | Eager |
-| W4A16 | Packed per-group affine INT4 weights, transient decode for FP16 convolution | Eager |
-| W4A4 | Packed INT4 weights, fused A4 conversion and INT4 Tensor Core MMA | Backbone and FPN |
+| Deployment | Weights and compute |
+| --- | --- |
+| FP16 | Original detector with MMCV FP16 inference |
+| W4A16 | Packed per-group affine INT4 weights, transient decode for FP16 convolution |
+| W4A4 | Packed INT4 weights, fused A4 conversion and INT4 Tensor Core MMA |
 
-The fused W4A4 deployment uses calibrated weights, folded smoothing, original FP16 rounding, W4A16 downsampling exceptions and FP16 endpoints. Detection heads and NMS remain eager in all three rows.
+The fused W4A4 deployment uses calibrated weights, folded smoothing, original FP16 rounding.
 
 ## Detection accuracy on COCO val2017
 
