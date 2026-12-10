@@ -24,7 +24,7 @@ Both recipes support Faster R-CNN with ResNet-50 and RetinaNet with RegNet-3.2GF
 ## TODO
 - [ ] Add W4A8 support.
 - [ ] Add W8A8 support.
-- [ ] Extend InlierQ to 3D object detectors.
+- [ ] Add 3D Object Detection support.
 
 ## Citation
 
