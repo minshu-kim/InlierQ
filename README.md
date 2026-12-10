@@ -11,7 +11,7 @@ We define an inlier as an activation vector at a spatial location where perturbi
 
 ## Code
 
-### [2D object detectors](Detector2D/)
+### [2D Object Detection](Detector2D/)
 
 Both recipes support Faster R-CNN with ResNet-50 and RetinaNet with RegNet-3.2GF on COCO.
 
